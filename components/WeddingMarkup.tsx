@@ -18,7 +18,7 @@ export default function WeddingMarkup() {
         <video id="introVid" className="ivid" muted playsInline preload="auto" aria-hidden="true"></video>
         <button className="skip" id="skipBtn" type="button" hidden>Skip</button>
         <div className="emb">
-          <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="72" fill="none" stroke="#C8A45C" strokeWidth="1"/><circle cx="75" cy="75" r="66" fill="none" stroke="#C8A45C" strokeWidth=".6" strokeDasharray="1.5 4"/><text x="75" y="88" textAnchor="middle" fontFamily="Bodoni Moda,Georgia,serif" fontStyle="italic" fontSize="44" fill="#E6CF9A">S&#160;&amp;&#160;A</text></svg>
+          <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="72" fill="none" stroke="#C8A45C" strokeWidth="1"/><circle cx="75" cy="75" r="66" fill="none" stroke="#C8A45C" strokeWidth=".6" strokeDasharray="1.5 4"/><text x="75" y="88" textAnchor="middle" fontFamily="Playfair Display,Georgia,serif" fontSize="44" fill="#E6CF9A">S&#160;&amp;&#160;A</text></svg>
           <div className="sv">॥ श्री गणेशाय नमः ॥</div>
           <div className="nm">Somya &amp; Aman</div>
           <div className="sub">Shubh Vivah ka nimantran</div>
