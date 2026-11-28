@@ -2,8 +2,8 @@
   --em-d:#260810; --em:#4A0F1E; --em-m:#6E1B2E; --em-l:#95303F;
   --ivory:#FBF2DE; --ivory-d:#F2E3C1; --gold:#C8A45C; --gold-l:#E6CF9A; --gold-d:#8A6A28;
   --ink:#2C1015; --ink-soft:#6B4A4C; --sage:#C79A8F;
-  --display:var(--f-display),'Playfair Display',Georgia,'Times New Roman',serif;
-  --sans:var(--f-sans),'Jost','Helvetica Neue',Arial,sans-serif;
+  --display:var(--f-display),var(--f-deva),'Playfair Display','Tiro Devanagari Hindi',Georgia,serif;
+  --sans:var(--f-sans),var(--f-deva-sans),'Jost','Hind','Helvetica Neue',Arial,sans-serif;
   --deva:var(--f-deva),'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   color-scheme:light;
@@ -20,7 +20,7 @@ a{color:inherit}
 .kick{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--gold-d)}
 .on-em .kick{color:var(--gold-l)}
 .grainy{position:relative;isolation:isolate}
-.grainy::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
+.grainy::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.045;pointer-events:none;z-index:-1}
 
 /* INTRO */
 #intro{position:fixed;inset:0;z-index:50;overflow:hidden;transition:opacity .6s}
@@ -186,7 +186,7 @@ a{color:inherit}
 .fin{background:radial-gradient(70% 60% at 50% 0%,var(--em-m),transparent 70%),linear-gradient(180deg,var(--em),var(--em-d));color:var(--ivory);text-align:center;padding-block:clamp(72px,10vw,120px) 120px}
 .fin .sig{font-family:var(--display);font-style:normal;font-size:clamp(46px,9vw,110px);line-height:1;margin-top:26px}
 .nums{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:28px}
-.nums div{border:1px solid rgba(230,207,154,.5);padding:14px 30px;font-weight:400;text-align:center}
+.nums a{display:block;text-decoration:none;border:1px solid rgba(230,207,154,.5);padding:14px 30px;font-weight:400;text-align:center}
 .nums small{display:block;color:var(--gold-l);font-size:16px;letter-spacing:.06em;font-weight:400}
 .fin p{color:#EBD2BE;margin:10px 0 0}
 
@@ -327,13 +327,12 @@ body{margin:0}
 .fin .kick{color:var(--gold-d)}
 .fin p{color:var(--ink-soft)}
 .fin .sig{color:var(--em);background:none;-webkit-text-fill-color:currentColor}
-.nums div{border-color:rgba(138,106,40,.5);color:var(--em);background:#FFFCF4}
+.nums a{border-color:rgba(138,106,40,.5);color:var(--em);background:#FFFCF4}
 .nums small{color:var(--gold-d)}
 
 /* Toran ki halki si hilne wali movement (GPU layers) */
 .t-base{position:absolute;left:0;top:0;display:block}
-.t-swag,.t-str,.t-bell{position:absolute;top:0;transform-origin:50% 0;will-change:transform;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
-.t-bell{filter:none}
+.t-swag,.t-str,.t-bell{position:absolute;top:0;transform-origin:50% 0;will-change:transform;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
 .t-swag svg,.t-str svg,.t-bell svg{display:block;overflow:visible}
 .t-str{animation-name:tSway}
 .t-bell{animation-name:tBell}
@@ -360,7 +359,7 @@ img,svg,canvas{max-width:100%}
   .venue .acts{flex-direction:column}
   .venue .acts .gbtn{width:100%;padding:15px 20px}
   .nums{flex-direction:column;align-items:stretch}
-  .nums div{padding:14px 20px}
+  .nums a{padding:14px 20px}
   /* Music: chhota gol button, text chhupa */
   .mus{padding:0;width:46px;height:46px;border-radius:50%;justify-content:center;gap:0}
   .mus span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -369,3 +368,49 @@ img,svg,canvas{max-width:100%}
   .sec-h h2{font-size:clamp(34px,10vw,48px)}
   .cpl .pp{width:min(260px,72vw)}
 }
+
+/* COUPLE: dono frame ek line mein, "&" beech mein; phone pe ek ke neeche ek */
+.cpl{--ppw:min(300px,36vw)}
+.cpl .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;justify-items:center;gap:0 clamp(16px,4vw,56px);max-width:960px;margin-inline:auto}
+.cpl .pp{width:var(--ppw)}
+.cpl .amp{align-self:start;margin-top:calc(var(--ppw) * .633 - .5em)}
+@media(max-width:700px){
+  .cpl{--ppw:min(270px,74vw)}
+  .cpl .row{grid-template-columns:1fr;gap:28px}
+  .cpl .amp{margin-top:0;font-size:56px}
+}
+
+/* PERFORMANCE: neeche wale sections tab tak render nahi hote jab tak screen ke paas na aayein */
+.letter,.cpl,.sched,.venue,.fin{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* HINDI TYPOGRAPHY: Devanagari mein letter-spacing shirorekha (upar ki line) tod deta hai */
+.kick,.shk,.hmeta,.cu small,.dm,.dw,.wh .k,.fam .rel,.cpl .role,.info b,.emb .sub,.gbtn,.mus,.tm small,.names em,.skip{letter-spacing:.02em;text-transform:none}
+.kick{font-size:15px;font-weight:500}
+.names{line-height:1.12;letter-spacing:0;padding-top:.08em}
+.names em{font-size:20px;font-weight:500}
+.emb .nm{font-family:var(--deva);line-height:1.3}
+.emb .nm span{font-family:var(--sans);font-size:.5em;color:var(--gold-l);vertical-align:middle}
+.emb .sub{font-size:16px}
+.gbtn{font-size:15px;padding:12px 30px}
+.hmeta{font-size:17px}
+.cu small{font-size:14px}
+.tm small{font-size:13px;margin-top:4px}
+.dm{font-size:15px}.dw{font-size:22px}
+.wh .k{font-size:13px;font-weight:600}
+.fam .rel,.cpl .role,.info b{font-size:14px;font-weight:600}
+.letter h2,.sec-h h2,.venue h2,.cpl h3,.ev h3,.fam .who{line-height:1.35}
+.letter .lt{max-width:46ch;margin:18px auto 0;color:var(--ink-soft);font-size:18px}
+.ev h3{font-size:clamp(28px,3.2vw,36px)}
+.ev .en{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d);font-weight:500;margin-top:2px}
+.ev .hi{margin-top:8px;font-family:var(--display);font-size:19px}
+.fin .await{margin-top:26px;font-size:18px;color:var(--gold-d)}
+.fin .sig{font-size:clamp(30px,5vw,52px);line-height:1.3;margin-top:6px}
+.nums a span{color:var(--ink-soft);font-size:15px}
+.nums a:hover{border-color:var(--gold)}
+@media(max-width:600px){
+  .names{font-size:clamp(50px,15vw,76px)}
+  .hmeta{font-size:15px;gap:6px 16px}
+  .kick{font-size:14px}
+  .letter .lt{font-size:17px}
+}
+.fin{padding-bottom:clamp(80px,10vw,110px)}
