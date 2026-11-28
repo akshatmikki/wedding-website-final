@@ -22,7 +22,7 @@ export default function WeddingMarkup() {
           <div className="door r"><div className="face"><div className="frm"></div><div className="arc"><i></i></div><div className="pnl"></div><div className="pnl low"></div><div className="ring"></div><div className="stile"></div></div></div>
         </div>
         <div className="seam" aria-hidden="true"></div>
-        <div className="garland itor" aria-hidden="true"></div>
+        <div className="garland itor idle" aria-hidden="true"></div>
         <video id="introVid" className="ivid" muted playsInline preload="auto" aria-hidden="true"></video>
         <button className="skip" id="skipBtn" type="button" hidden>आगे बढ़ें</button>
         <div className="emb">

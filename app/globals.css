@@ -35,7 +35,7 @@ a{color:inherit}
 .door.r{right:0;transform-origin:right center}
 #intro.open .door.l{transform:rotateY(100deg)}
 #intro.open .door.r{transform:rotateY(-100deg)}
-.face{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,220,170,.025) 0 2px,transparent 2px 9px),linear-gradient(90deg,#24070F 0%,#3A0D18 55%,#2C0912 100%);box-shadow:inset -24px 0 40px rgba(0,0,0,.4),inset 0 0 120px rgba(0,0,0,.45)}
+.face{position:absolute;inset:0;overflow:hidden;background:linear-gradient(90deg,transparent 88%,rgba(0,0,0,.35)),radial-gradient(120% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,rgba(255,220,170,.025) 0 2px,transparent 2px 9px),linear-gradient(90deg,#24070F 0%,#3A0D18 55%,#2C0912 100%)}
 .door.r .face{transform:scaleX(-1)}
 .frm{position:absolute;inset:3.5% 5% 3.5% 6%;border:1px solid rgba(200,164,92,.75)}
 .frm::after{content:"";position:absolute;inset:7px;border:1px solid rgba(200,164,92,.3)}
@@ -48,7 +48,8 @@ a{color:inherit}
 .ring{position:absolute;right:9%;top:55%;width:34px;height:34px;border-radius:50%;border:3px solid #C8A45C;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 3px 6px rgba(0,0,0,.55)}
 .ring::before{content:"";position:absolute;left:50%;top:-12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FBE8B5,#B48A3E 70%);box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .stile{position:absolute;top:0;bottom:0;right:0;width:5px;background:linear-gradient(90deg,#8A6A28,#E6CF9A,#8A6A28)}
-.seam{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;z-index:1;background:linear-gradient(180deg,transparent,#FFE7B0 20%,#FFF4D6 50%,#FFE7B0 80%,transparent);box-shadow:0 0 18px 4px rgba(255,200,120,.45);animation:seam 3s ease-in-out infinite alternate;transition:opacity .4s}
+.seam{position:absolute;top:0;bottom:0;left:50%;width:14px;margin-left:-7px;z-index:1;background:radial-gradient(closest-side,rgba(255,231,176,.95),rgba(255,200,120,.35) 45%,transparent);opacity:.7;transition:opacity .4s}
+#intro.live .seam{animation:seam 3s ease-in-out infinite alternate}
 @keyframes seam{from{opacity:.45}to{opacity:.9}}
 #intro.open .seam{opacity:0}
 .itor{z-index:3;transition:opacity .5s}
@@ -264,7 +265,7 @@ details p{margin:0 0 22px;color:var(--ink-soft);max-width:60ch}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23E6CF9A' stroke-opacity='.16' stroke-width='.8'%3E%3Cpath d='M40 4C50 18 50 30 40 40C30 30 30 18 40 4ZM76 40C62 50 50 50 40 40C50 30 62 30 76 40ZM40 76C30 62 30 50 40 40C50 50 50 62 40 76ZM4 40C18 30 30 30 40 40C30 50 18 50 4 40Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E")}
 .garland{position:absolute;left:0;right:0;top:0;height:112px;pointer-events:none;contain:layout paint}
 .hero{position:relative;isolation:isolate;padding-top:clamp(96px,9vw,120px)}
-.arch{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.arch{filter:drop-shadow(0 16px 18px rgba(0,0,0,.4))}
 .rfr{position:relative;padding:14px}
 .rfr::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);pointer-events:none}
 .rfr::after{content:"";position:absolute;inset:6px;border:1px solid rgba(200,164,92,.45);pointer-events:none}
@@ -298,7 +299,7 @@ details p{margin:0 0 22px;color:var(--ink-soft);max-width:60ch}
 .ph{background:linear-gradient(180deg,#6E1B2E,#4A0F1E)}
 
 .bokeh{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.55),rgba(255,180,90,.12) 60%,transparent 70%);filter:blur(3px);animation:bk 9s ease-in-out infinite alternate}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.55),rgba(255,180,90,.12) 60%,transparent 70%);animation:bk 9s ease-in-out infinite alternate}
 @keyframes bk{from{transform:translateY(0) scale(1);opacity:.5}to{transform:translateY(-22px) scale(1.15);opacity:1}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(10,0,4,.55) 100%)}
 #petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -396,8 +397,8 @@ img,svg,canvas{max-width:100%}
 .cu small{font-size:14px}
 .tm small{font-size:13px;margin-top:4px}
 .dm{font-size:15px}.dw{font-size:22px}
-.wh .k{font-size:13px;font-weight:600}
-.fam .rel,.cpl .role,.info b{font-size:14px;font-weight:600}
+.wh .k{font-size:13px;font-weight:500}
+.fam .rel,.cpl .role,.info b{font-size:14px;font-weight:500}
 .letter h2,.sec-h h2,.venue h2,.cpl h3,.ev h3,.fam .who{line-height:1.35}
 .letter .lt{max-width:46ch;margin:18px auto 0;color:var(--ink-soft);font-size:18px}
 .ev h3{font-size:clamp(28px,3.2vw,36px)}
