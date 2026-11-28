@@ -9,7 +9,14 @@ export default function WeddingMarkup() {
       </svg>
 
       <div id="intro" role="dialog" aria-label="Shaadi ka nimantran">
-        <div className="pn t"></div><div className="pn b"></div>
+        <div className="doors" aria-hidden="true">
+          <div className="door l"><div className="face"><div className="frm"></div><div className="arc"><i></i></div><div className="pnl"></div><div className="pnl low"></div><div className="ring"></div><div className="stile"></div></div></div>
+          <div className="door r"><div className="face"><div className="frm"></div><div className="arc"><i></i></div><div className="pnl"></div><div className="pnl low"></div><div className="ring"></div><div className="stile"></div></div></div>
+        </div>
+        <div className="seam" aria-hidden="true"></div>
+        <div className="garland itor" aria-hidden="true"></div>
+        <video id="introVid" className="ivid" muted playsInline preload="auto" aria-hidden="true"></video>
+        <button className="skip" id="skipBtn" type="button" hidden>Skip</button>
         <div className="emb">
           <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="72" fill="none" stroke="#C8A45C" strokeWidth="1"/><circle cx="75" cy="75" r="66" fill="none" stroke="#C8A45C" strokeWidth=".6" strokeDasharray="1.5 4"/><text x="75" y="88" textAnchor="middle" fontFamily="Bodoni Moda,Georgia,serif" fontStyle="italic" fontSize="44" fill="#E6CF9A">S&#160;&amp;&#160;A</text></svg>
           <div className="sv">॥ श्री गणेशाय नमः ॥</div>
@@ -51,7 +58,7 @@ export default function WeddingMarkup() {
       </section>
 
 
-      <section className="cpl bleed" id="couple">
+      <section className="cpl bleed on-em grainy" id="couple">
         <div className="in">
           <div className="sec-h"><div className="kick">Milaiye</div><h2 id="cplH">Dulha aur Dulhan</h2></div>
           <div className="row">
@@ -63,11 +70,11 @@ export default function WeddingMarkup() {
       </section>
 
 
-      <section className="sched bleed on-em grainy" id="events">
+      <section className="sched bleed" id="events">
         <div className="in">
           <div className="sec-h">
             <div className="kick">Teen din, chhe jashn</div>
-            <h2 className="foil">Shaadi ke Rang</h2>
+            <h2>Shaadi ke Rang</h2>
             <p>Har function ki apni rasam, apna rang aur apna mazaa. Time aur dress code dekh kar taiyaar ho jaaiye.</p>
           </div>
           <div id="sched"></div>
@@ -87,13 +94,13 @@ export default function WeddingMarkup() {
       </section>
 
 
-      <footer className="fin bleed on-em grainy" id="contact">
+      <footer className="fin bleed" id="contact">
         <div className="in">
           <div className="kick">Kuch poochna hai?</div>
           <p>Neeche wale chatbot se pooch lijiye, ya seedha parivaar se baat kar lijiye.</p>
           <div className="nums" id="nums"></div>
           <svg className="orn" aria-hidden="true"><use href="#orn"/></svg>
-          <div className="sig foil">Somya &amp; Aman</div>
+          <div className="sig">Somya &amp; Aman</div>
           <p>Dhanyavaad. Milte hain shaadi mein.</p>
         </div>
       </footer>
