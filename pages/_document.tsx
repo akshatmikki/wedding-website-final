@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from "next/document";
+import { WEDDING } from "@/lib/config.js";
 
 /* Page ka bahari dhancha. translate="no" + notranslate: Chrome/Google Translate page ko English mein
    badalne ki koshish nahi karega, sabko Hindi hi dikhegi. */
@@ -8,7 +9,7 @@ export default function Document() {
       <Head>
         <meta name="google" content="notranslate" />
         <meta name="theme-color" content="#260810" />
-        <meta name="description" content="सौम्या और अमन के शुभ विवाह का निमंत्रण: 19 से 22 फ़रवरी 2027, द रोज़ पैलेस, जयपुर" />
+        <meta name="description" content={WEDDING.meta.description} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </Head>
       <body translate="no" className="intro-on">

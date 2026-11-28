@@ -2,6 +2,7 @@ import Head from "next/head";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import WeddingMarkup from "@/components/WeddingMarkup";
+import { WEDDING } from "@/lib/config.js";
 
 /* Yeh page poora static HTML hai: browser mein React/Next ka JavaScript nahi jaata
    (unstable_runtimeJS: false). Sirf hamara chhota script (/js/main.js) chalta hai.
@@ -18,7 +19,7 @@ export default function Home({ v }: { v: string }) {
   return (
     <>
       <Head>
-        <title>सौम्या संग अमन | शुभ विवाह</title>
+        <title>{WEDDING.meta.title}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </Head>
       <WeddingMarkup />

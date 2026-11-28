@@ -415,3 +415,11 @@ img,svg,canvas{max-width:100%}
 .intro-on .hero,.intro-on section,.intro-on footer{visibility:hidden}
 /* Darwaze wala toran sthir (static): load ke waqt GPU par bojh nahi */
 #intro .garland .t-swag,#intro .garland .t-str,#intro .garland .t-bell{animation:none;will-change:auto}
+.venue .vw{margin:10px 0 0;color:var(--gold-l);font-family:var(--display);font-size:20px}
+.venue .vw+.addr{margin-top:6px}
+.fin .bless{margin-top:22px;font-family:var(--display);font-size:clamp(20px,2.6vw,26px);color:var(--em)}
+.fin .bless+.await{margin-top:8px}
+.info .ilink{display:table;margin-top:10px;color:var(--gold-l);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(230,207,154,.5)}
+.info .ilink:hover{border-bottom-color:var(--gold-l)}
+.fam>div{max-width:360px}
+.fam .gp{margin-top:12px;padding-top:12px;border-top:1px solid rgba(138,106,40,.25);font-size:15px;color:var(--ink-soft);line-height:1.6}
