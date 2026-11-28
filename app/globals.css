@@ -2,9 +2,9 @@
   --em-d:#260810; --em:#4A0F1E; --em-m:#6E1B2E; --em-l:#95303F;
   --ivory:#FBF2DE; --ivory-d:#F2E3C1; --gold:#C8A45C; --gold-l:#E6CF9A; --gold-d:#8A6A28;
   --ink:#2C1015; --ink-soft:#6B4A4C; --sage:#C79A8F;
-  --display:'Playfair Display',Georgia,'Times New Roman',serif;
-  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
-  --deva:'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
+  --display:var(--f-display),'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:var(--f-sans),'Jost','Helvetica Neue',Arial,sans-serif;
+  --deva:var(--f-deva),'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   color-scheme:light;
 }
@@ -190,23 +190,7 @@ a{color:inherit}
 .nums small{display:block;color:var(--gold-l);font-size:16px;letter-spacing:.06em;font-weight:400}
 .fin p{color:#EBD2BE;margin:10px 0 0}
 
-/* CHAT + MUSIC */
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--em-d);color:var(--gold-l);border:1px solid var(--gold);padding:13px 24px;font:500 13px var(--sans);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(38,8,16,.35)}
-.chat{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:21;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100% - 100px));background:var(--ivory);border:1px solid var(--gold);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(38,8,16,.4)}
-.chat-h{background:var(--em-d);color:var(--ivory);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold)}
-.chat-h b{font-family:var(--display);font-style:normal;font-weight:400;font-size:22px;color:var(--gold-l)}
-.chat-h small{display:block;opacity:.8;font-size:13px}
-.chat-h button{background:none;border:0;color:var(--ivory);font-size:28px;line-height:1;cursor:pointer}
-.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:85%;padding:9px 13px;font-size:16px;line-height:1.45;white-space:pre-line;font-weight:400}
-.m.bot{background:#fff;border:1px solid var(--ivory-d);align-self:flex-start}
-.m.me{background:var(--em);color:var(--ivory);align-self:flex-end}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}
-.chip{border:1px solid var(--em);background:transparent;color:var(--em);padding:4px 12px;font:400 14px var(--sans);cursor:pointer}
-.chip:hover{background:var(--em);color:var(--gold-l)}
-.chat form{display:flex;gap:8px;padding:12px}
-.chat input{flex:1;min-width:0;border:1px solid var(--gold);padding:10px 14px;font:16px var(--sans);background:#fff;color:var(--ink)}
-.chat form button{background:var(--em);color:var(--gold-l);border:0;padding:0 18px;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+/* MUSIC */
 .mus{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;background:var(--ivory);color:var(--em);border:1px solid var(--gold);padding:10px 16px;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(38,8,16,.25)}
 .mus svg{width:17px;height:17px}
 .mus[aria-pressed="true"]{background:var(--em-d);color:var(--gold-l)}
@@ -278,7 +262,7 @@ details p{margin:0 0 22px;color:var(--ink-soft);max-width:60ch}
 /* ROYAL */
 .hero{background:radial-gradient(70% 60% at 76% 46%,#8A2A3B 0%,transparent 70%),linear-gradient(180deg,#260810,#4A0F1E 60%,#33091A)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23E6CF9A' stroke-opacity='.16' stroke-width='.8'%3E%3Cpath d='M40 4C50 18 50 30 40 40C30 30 30 18 40 4ZM76 40C62 50 50 50 40 40C50 30 62 30 76 40ZM40 76C30 62 30 50 40 40C50 50 50 62 40 76ZM4 40C18 30 30 30 40 40C30 50 18 50 4 40Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E")}
-.garland{position:absolute;left:0;right:0;top:0;height:74px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='74'%3E%3Cpath d='M0 3H120' stroke='%23C8A45C' stroke-width='1.2'/%3E%3Cg%3E%3Ccircle cx='15' cy='12' r='6' fill='%23F59E0B'/%3E%3Ccircle cx='15' cy='25' r='6' fill='%23E8770A'/%3E%3Ccircle cx='15' cy='38' r='6' fill='%23F59E0B'/%3E%3Ccircle cx='15' cy='51' r='6' fill='%23E8770A'/%3E%3Cpath d='M15 57l-4 8 4 7 4-7z' fill='%23C8A45C'/%3E%3Ccircle cx='45' cy='12' r='6' fill='%23E8770A'/%3E%3Ccircle cx='45' cy='25' r='6' fill='%23F59E0B'/%3E%3Cpath d='M45 31l-4 8 4 7 4-7z' fill='%23C8A45C'/%3E%3Ccircle cx='75' cy='12' r='6' fill='%23F59E0B'/%3E%3Ccircle cx='75' cy='25' r='6' fill='%23E8770A'/%3E%3Ccircle cx='75' cy='38' r='6' fill='%23F59E0B'/%3E%3Cpath d='M75 44l-4 8 4 7 4-7z' fill='%23C8A45C'/%3E%3Ccircle cx='105' cy='12' r='6' fill='%23E8770A'/%3E%3Ccircle cx='105' cy='25' r='6' fill='%23F59E0B'/%3E%3Ccircle cx='105' cy='38' r='6' fill='%23E8770A'/%3E%3Ccircle cx='105' cy='51' r='6' fill='%23F59E0B'/%3E%3Ccircle cx='105' cy='64' r='5' fill='%23E8770A'/%3E%3C/g%3E%3C/svg%3E") repeat-x top left;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.garland{position:absolute;left:0;right:0;top:0;height:112px;pointer-events:none;contain:layout paint}
 .hero{position:relative;isolation:isolate;padding-top:clamp(96px,9vw,120px)}
 .arch{filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
 .rfr{position:relative;padding:14px}
@@ -345,3 +329,43 @@ body{margin:0}
 .fin .sig{color:var(--em);background:none;-webkit-text-fill-color:currentColor}
 .nums div{border-color:rgba(138,106,40,.5);color:var(--em);background:#FFFCF4}
 .nums small{color:var(--gold-d)}
+
+/* Toran ki halki si hilne wali movement */
+.toran{display:block;overflow:visible}
+.toran .tstr,.toran .ts,.toran .tb,.toran .tl{transform-box:fill-box;transform-origin:50% 0;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+.toran .tstr{animation-name:tSway}
+.toran .tb{animation-name:tBell}
+.toran .ts{animation-name:tSwag}
+.toran .tl{animation-name:tLeaf}
+@keyframes tSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+@keyframes tBell{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes tSwag{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(1.6px) rotate(.6deg)}}
+@keyframes tLeaf{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media(max-width:600px){.garland{height:86px}}
+@media(prefers-reduced-motion:reduce){.toran *{animation:none!important}}
+
+/* Performance: animation off-screen ho toh ruk jaaye */
+.garland.paused .toran *{animation-play-state:paused!important}
+.bokeh i{will-change:transform,opacity}
+.bokeh.paused i{animation-play-state:paused}
+
+/* MOBILE POLISH */
+.gbtn{text-decoration:none;display:inline-block;text-align:center}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+img,svg,canvas{max-width:100%}
+@media(max-width:600px){
+  .hmeta{font-size:12.5px;letter-spacing:.1em;gap:6px 18px}
+  .lead{font-size:16px}
+  .venue .acts{flex-direction:column}
+  .venue .acts .gbtn{width:100%;padding:15px 20px}
+  .nums{flex-direction:column;align-items:stretch}
+  .nums div{padding:14px 20px}
+  /* Music: chhota gol button, text chhupa */
+  .mus{padding:0;width:46px;height:46px;border-radius:50%;justify-content:center;gap:0}
+  .mus span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .mus svg{width:20px;height:20px}
+  .names{font-size:clamp(54px,17vw,84px)}
+  .sec-h h2{font-size:clamp(34px,10vw,48px)}
+  .cpl .pp{width:min(260px,72vw)}
+}

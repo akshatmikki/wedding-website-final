@@ -1,4 +1,4 @@
-/* Static markup (server component). Dynamic parts (#count, #sched, #arch, chat...) initWedding() bharta hai. */
+/* Static markup (server component). Dynamic parts (#count, #sched, #arch...) initWedding() bharta hai. */
 export default function WeddingMarkup() {
   return (
     <>
@@ -18,7 +18,7 @@ export default function WeddingMarkup() {
         <video id="introVid" className="ivid" muted playsInline preload="auto" aria-hidden="true"></video>
         <button className="skip" id="skipBtn" type="button" hidden>Skip</button>
         <div className="emb">
-          <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="72" fill="none" stroke="#C8A45C" strokeWidth="1"/><circle cx="75" cy="75" r="66" fill="none" stroke="#C8A45C" strokeWidth=".6" strokeDasharray="1.5 4"/><text x="75" y="88" textAnchor="middle" fontFamily="Playfair Display,Georgia,serif" fontSize="44" fill="#E6CF9A">S&#160;&amp;&#160;A</text></svg>
+          <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="72" fill="none" stroke="#C8A45C" strokeWidth="1"/><circle cx="75" cy="75" r="66" fill="none" stroke="#C8A45C" strokeWidth=".6" strokeDasharray="1.5 4"/><text x="75" y="88" textAnchor="middle" style={{ fontFamily: "var(--display)" }} fontSize="44" fill="#E6CF9A">S&#160;&amp;&#160;A</text></svg>
           <div className="sv">॥ श्री गणेशाय नमः ॥</div>
           <div className="nm">Somya &amp; Aman</div>
           <div className="sub">Shubh Vivah ka nimantran</div>
@@ -97,7 +97,7 @@ export default function WeddingMarkup() {
       <footer className="fin bleed" id="contact">
         <div className="in">
           <div className="kick">Kuch poochna hai?</div>
-          <p>Neeche wale chatbot se pooch lijiye, ya seedha parivaar se baat kar lijiye.</p>
+          <p>Seedha parivaar se baat kar lijiye, hum khushi se madad karenge.</p>
           <div className="nums" id="nums"></div>
           <svg className="orn" aria-hidden="true"><use href="#orn"/></svg>
           <div className="sig">Somya &amp; Aman</div>
@@ -105,13 +105,6 @@ export default function WeddingMarkup() {
         </div>
       </footer>
 
-      <button className="fab" id="fab" aria-expanded="false" aria-controls="chat">Poochiye</button>
-      <div className="chat" id="chat" hidden role="dialog" aria-label="Shaadi chatbot">
-        <div className="chat-h"><div><b>Shaadi Sahayak</b><small>Hinglish mein sawaal poochiye</small></div><button id="close" aria-label="Chatbot band karein">&times;</button></div>
-        <div className="msgs" id="msgs" aria-live="polite"></div>
-        <div className="chips" id="chips"></div>
-        <form id="form" autoComplete="off"><input id="inp" placeholder="Yahan likhiye..." aria-label="Apna sawaal likhiye" /><button type="submit">Bhejein</button></form>
-      </div>
     </>
   );
 }
