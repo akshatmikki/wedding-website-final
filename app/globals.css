@@ -330,22 +330,22 @@ body{margin:0}
 .nums div{border-color:rgba(138,106,40,.5);color:var(--em);background:#FFFCF4}
 .nums small{color:var(--gold-d)}
 
-/* Toran ki halki si hilne wali movement */
-.toran{display:block;overflow:visible}
-.toran .tstr,.toran .ts,.toran .tb,.toran .tl{transform-box:fill-box;transform-origin:50% 0;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
-.toran .tstr{animation-name:tSway}
-.toran .tb{animation-name:tBell}
-.toran .ts{animation-name:tSwag}
-.toran .tl{animation-name:tLeaf}
+/* Toran ki halki si hilne wali movement (GPU layers) */
+.t-base{position:absolute;left:0;top:0;display:block}
+.t-swag,.t-str,.t-bell{position:absolute;top:0;transform-origin:50% 0;will-change:transform;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.t-bell{filter:none}
+.t-swag svg,.t-str svg,.t-bell svg{display:block;overflow:visible}
+.t-str{animation-name:tSway}
+.t-bell{animation-name:tBell}
+.t-swag{animation-name:tSwag}
 @keyframes tSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
 @keyframes tBell{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-@keyframes tSwag{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(1.6px) rotate(.6deg)}}
-@keyframes tLeaf{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes tSwag{from{transform:translateY(0) rotate(-.5deg)}to{transform:translateY(1.6px) rotate(.5deg)}}
+.garland.off *,.garland.idle *{animation-play-state:paused!important}
 @media(max-width:600px){.garland{height:86px}}
-@media(prefers-reduced-motion:reduce){.toran *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.garland *{animation:none!important}}
 
 /* Performance: animation off-screen ho toh ruk jaaye */
-.garland.paused .toran *{animation-play-state:paused!important}
 .bokeh i{will-change:transform,opacity}
 .bokeh.paused i{animation-play-state:paused}
 
