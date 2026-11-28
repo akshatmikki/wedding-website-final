@@ -1,1 +1,1 @@
-export function initToran(): void;
+export function initToran(sel?: string): void;

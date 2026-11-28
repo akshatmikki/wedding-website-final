@@ -2,9 +2,9 @@
   --em-d:#260810; --em:#4A0F1E; --em-m:#6E1B2E; --em-l:#95303F;
   --ivory:#FBF2DE; --ivory-d:#F2E3C1; --gold:#C8A45C; --gold-l:#E6CF9A; --gold-d:#8A6A28;
   --ink:#2C1015; --ink-soft:#6B4A4C; --sage:#C79A8F;
-  --display:var(--f-display),var(--f-deva),'Playfair Display','Tiro Devanagari Hindi',Georgia,serif;
-  --sans:var(--f-sans),var(--f-deva-sans),'Jost','Hind','Helvetica Neue',Arial,sans-serif;
-  --deva:var(--f-deva),'Tiro Devanagari Hindi','Noto Serif Devanagari',Georgia,serif;
+  --display:'Playfair Display','Tiro Devanagari Hindi','Playfair Display Fallback','Tiro Devanagari Hindi Fallback',Georgia,serif;
+  --sans:'Jost','Hind','Jost Fallback','Hind Fallback','Helvetica Neue',Arial,sans-serif;
+  --deva:'Tiro Devanagari Hindi','Tiro Devanagari Hindi Fallback','Noto Serif Devanagari',Georgia,serif;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   color-scheme:light;
 }
@@ -26,9 +26,9 @@ a{color:inherit}
 #intro{position:fixed;inset:0;z-index:50;overflow:hidden;transition:opacity .6s}
 #intro.gone{opacity:0;pointer-events:none}
 /* Haveli doors */
-#intro{background:radial-gradient(60% 55% at 50% 50%,#FFE7B0 0%,#F0B860 22%,#9A3A2A 55%,#260810 85%)}
-.doors{position:absolute;inset:0;perspective:1500px;transition:transform 2.4s cubic-bezier(.5,0,.2,1) .3s;animation:dIn 1.4s ease both}
-@keyframes dIn{from{opacity:0}to{opacity:1}}
+#intro{background:#260810}
+#intro.open{background:radial-gradient(60% 55% at 50% 50%,#FFE7B0 0%,#F0B860 22%,#9A3A2A 55%,#260810 85%)}
+.doors{position:absolute;inset:0;perspective:1500px;transition:transform 2.4s cubic-bezier(.5,0,.2,1) .3s}
 #intro.open .doors{transform:scale(1.14)}
 .door{position:absolute;top:0;bottom:0;width:50%;backface-visibility:hidden;transition:transform 1.9s cubic-bezier(.6,0,.2,1) .35s}
 .door.l{left:0;transform-origin:left center}
@@ -49,14 +49,10 @@ a{color:inherit}
 .ring::before{content:"";position:absolute;left:50%;top:-12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FBE8B5,#B48A3E 70%);box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .stile{position:absolute;top:0;bottom:0;right:0;width:5px;background:linear-gradient(90deg,#8A6A28,#E6CF9A,#8A6A28)}
 .seam{position:absolute;top:0;bottom:0;left:50%;width:14px;margin-left:-7px;z-index:1;background:radial-gradient(closest-side,rgba(255,231,176,.95),rgba(255,200,120,.35) 45%,transparent);opacity:.7;transition:opacity .4s}
-#intro.live .seam{animation:seam 3s ease-in-out infinite alternate}
-@keyframes seam{from{opacity:.45}to{opacity:.9}}
 #intro.open .seam{opacity:0}
 .itor{z-index:3;transition:opacity .5s}
 #intro.open .itor{opacity:0}
 .emb::before{content:"";position:absolute;left:50%;top:50%;width:min(640px,120vw);height:min(640px,92svh);transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(22,4,9,.93),rgba(22,4,9,.75) 55%,transparent);pointer-events:none}
-.emb>*{animation:eIn 1s ease both .7s}
-@keyframes eIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:600px){.ring{width:26px;height:26px;border-width:2px}.ring::before{width:12px;height:12px;margin-left:-6px;top:-9px}.pnl::after{inset:10px;background-size:24px 24px}}
 .emb{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;color:var(--ivory);transition:opacity .5s}
 #intro.open .emb{opacity:0;pointer-events:none}
@@ -381,8 +377,6 @@ img,svg,canvas{max-width:100%}
   .cpl .amp{margin-top:0;font-size:56px}
 }
 
-/* PERFORMANCE: neeche wale sections tab tak render nahi hote jab tak screen ke paas na aayein */
-.letter,.cpl,.sched,.venue,.fin{content-visibility:auto;contain-intrinsic-size:auto 900px}
 
 /* HINDI TYPOGRAPHY: Devanagari mein letter-spacing shirorekha (upar ki line) tod deta hai */
 .kick,.shk,.hmeta,.cu small,.dm,.dw,.wh .k,.fam .rel,.cpl .role,.info b,.emb .sub,.gbtn,.mus,.tm small,.names em,.skip{letter-spacing:.02em;text-transform:none}
@@ -415,3 +409,9 @@ img,svg,canvas{max-width:100%}
   .letter .lt{font-size:17px}
 }
 .fin{padding-bottom:clamp(80px,10vw,110px)}
+
+/* PERFORMANCE: darwaze band hain to peeche ka page paint hi nahi hota (GPU/CPU free, fast load).
+   Darwaze khulte hi (ya reduced-motion par turant) "intro-on" hat jaata hai. */
+.intro-on .hero,.intro-on section,.intro-on footer{visibility:hidden}
+/* Darwaze wala toran sthir (static): load ke waqt GPU par bojh nahi */
+#intro .garland .t-swag,#intro .garland .t-str,#intro .garland .t-bell{animation:none;will-change:auto}
