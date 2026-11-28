@@ -423,3 +423,29 @@ img,svg,canvas{max-width:100%}
 .info .ilink:hover{border-bottom-color:var(--gold-l)}
 .fam>div{max-width:360px}
 .fam .gp{margin-top:12px;padding-top:12px;border-top:1px solid rgba(138,106,40,.25);font-size:15px;color:var(--ink-soft);line-height:1.6}
+/* Shubhkamnayein + bhai + RSVP */
+.fin .cmp{margin:14px auto 0;max-width:30ch;font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.5;color:var(--em)}
+.fin .bro-t{margin-top:26px;font-size:14px;font-weight:500;color:var(--gold-d)}
+.fin .bro{margin:6px auto 0;max-width:34ch;font-family:var(--display);font-size:clamp(19px,2.4vw,24px);line-height:1.5;color:var(--em)}
+.fin .rsvp{margin-top:6px}
+.fin .orn{margin-block:30px 26px}
+.fin .nums a{min-width:240px}
+.fin .nums small{font-size:18px;letter-spacing:.04em;margin-top:4px}
+/* Rasam ka sthaan: venue + hall (English) */
+.wh .pl b{display:block;font-weight:500;color:var(--em)}
+.wh .pl{font-family:var(--sans);line-height:1.5}
+.venue h2{font-family:var(--display);letter-spacing:0}
+/* PARIVAAR CARDS: vadhu paksh + var paksh, event cards jaisa design */
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,400px));justify-content:center;gap:28px;margin-top:46px;text-align:center}
+.fam div{max-width:none}
+.fam>div{position:relative;padding:36px 28px 32px;background:#FFFCF4;border:1px solid rgba(200,164,92,.75);box-shadow:0 20px 40px -28px rgba(74,15,30,.4)}
+.fam>div::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,164,92,.3);pointer-events:none}
+.fam .rel{display:inline-block;padding:0 14px;font-size:14px;font-weight:500;color:var(--gold-d);position:relative}
+.fam .rel::before,.fam .rel::after{content:"";position:absolute;top:50%;width:28px;height:1px;background:rgba(200,164,92,.7)}
+.fam .rel::before{right:100%}.fam .rel::after{left:100%}
+.fam .who{margin:16px 0 0;font-family:var(--display);font-size:20px;line-height:1.5;color:var(--em)}
+.fam .of{margin:14px 0 0;font-size:15px;color:var(--ink-soft)}
+.fam .child{margin:2px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(40px,4.6vw,52px);line-height:1.3;color:var(--em);-webkit-text-stroke:.6px currentColor;paint-order:stroke fill}
+.fam .child .hon{font-family:var(--display);font-size:.4em;color:var(--gold-d);-webkit-text-stroke:0;vertical-align:middle}
+.fam .gp{margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(200,164,92,.35);font-size:15px;line-height:1.65;color:var(--ink-soft)}
+@media(max-width:760px){.fam{grid-template-columns:minmax(0,420px);gap:20px}.fam>div{padding:30px 20px 26px}}
