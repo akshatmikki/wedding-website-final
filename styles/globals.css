@@ -389,6 +389,9 @@ img,svg,canvas{max-width:100%}
 .emb .nm span{font-family:var(--sans);font-size:.5em;color:var(--gold-l);vertical-align:middle}
 .emb .sub{font-size:16px}
 .gbtn{font-size:15px;padding:12px 30px}
+.venue .acts .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.bic{width:18px;height:18px;flex:none}
+.bic.gmap{width:16px;height:22px}
 .hmeta{font-size:17px}
 .cu small{font-size:14px}
 .tm small{font-size:13px;margin-top:4px}
