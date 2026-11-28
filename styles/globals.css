@@ -392,6 +392,9 @@ img,svg,canvas{max-width:100%}
 .venue .acts .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .bic{width:18px;height:18px;flex:none}
 .bic.gmap{width:16px;height:22px}
+.mapbox{display:block;width:100%;height:240px;margin-top:22px;border:1px solid var(--gold);background:rgba(230,207,154,.08)}
+.info .mapbox{height:200px;margin-top:14px}
+@media(max-width:600px){.mapbox{height:210px}.info .mapbox{height:180px}}
 .hmeta{font-size:17px}
 .cu small{font-size:14px}
 .tm small{font-size:13px;margin-top:4px}
