@@ -195,7 +195,9 @@ a{color:inherit}
 .mus[aria-pressed="true"]{background:var(--em-d);color:var(--gold-l)}
 /* Auto-scroll button: music button ke theek upar */
 .mus.asc{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
-.mus.asc[hidden]{display:none}
+.mus.asc[hidden],.mus.ascSp[hidden]{display:none}
+/* Speed chip: auto-scroll chalte waqt uske upar; tap = 1x → 2x → 3x */
+.mus.ascSp{bottom:calc(128px + env(safe-area-inset-bottom,0px));width:46px;height:46px;padding:0;border-radius:50%;justify-content:center;font:600 14px var(--sans);letter-spacing:0}
 .mus.asc[aria-pressed="true"] svg{animation:ascN 1.6s ease-in-out infinite}
 @keyframes ascN{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
 
