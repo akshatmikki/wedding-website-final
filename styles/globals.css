@@ -193,6 +193,11 @@ a{color:inherit}
 .mus{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;background:var(--ivory);color:var(--em);border:1px solid var(--gold);padding:10px 16px;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(38,8,16,.25)}
 .mus svg{width:17px;height:17px}
 .mus[aria-pressed="true"]{background:var(--em-d);color:var(--gold-l)}
+/* Auto-scroll button: music button ke theek upar */
+.mus.asc{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.mus.asc[hidden]{display:none}
+.mus.asc[aria-pressed="true"] svg{animation:ascN 1.6s ease-in-out infinite}
+@keyframes ascN{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
 
 /* NAV */
 html{scroll-padding-top:0}
