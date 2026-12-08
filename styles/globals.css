@@ -465,3 +465,18 @@ img,svg,canvas{max-width:100%}
 .mangal .om{display:block;font-size:clamp(30px,5vw,40px);line-height:1;margin-bottom:10px;color:#E6CF9A}
 .mangal p{margin:0;font-size:clamp(15px,2.2vw,19px);line-height:1.8;letter-spacing:.01em}
 .mangal::after{content:"";display:block;width:120px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,#C8A45C,transparent)}
+
+/* Vadhu / Var cards: naam > pankti > mata-pita > dada-dadi */
+.fam>.fc{display:flex;flex-direction:column;align-items:center;padding:40px 28px 34px}
+.fam .fc .rel{margin-bottom:18px}
+.fam .fc .hon{font-family:var(--deva);font-size:16px;color:var(--gold-d);line-height:1.2}
+.fam .fc .child{margin:4px 0 0;line-height:1.15}
+.fam .fline{margin:12px 0 0;font-family:var(--deva);font-style:italic;font-size:16px;line-height:1.6;color:var(--gold-d)}
+.fam .orn.sm{width:150px;margin:22px auto 4px}
+.fam .blk{width:100%;margin-top:16px}
+.fam .blk .gpk{display:block;margin-bottom:4px;font-size:13px;color:var(--gold-d)}
+.fam .blk .who{margin:0;font-family:var(--display);font-size:19px;line-height:1.55;color:var(--em)}
+.fam .blk.gp{margin-top:18px;padding-top:16px;border-top:1px solid rgba(200,164,92,.35)}
+.fam .blk.gp .who{font-size:16px;color:var(--ink-soft)}
+.letter .lt{max-width:40ch}
+@media(max-width:760px){.fam>.fc{padding:32px 20px 28px}}
