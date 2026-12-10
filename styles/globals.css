@@ -142,6 +142,7 @@ a{color:inherit}
 .wh .k:first-child{margin-top:4px}
 .dc{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
 .sw{display:flex;flex:none;margin-top:5px}
+.dl1{display:block}.dl1+.dl1{margin-top:4px}.dl1 b{font-weight:500;color:var(--em)}
 .sw i{width:16px;height:16px;border-radius:50%;border:2px solid #FFFCF4;box-shadow:0 0 0 1px rgba(138,106,40,.45);margin-left:-5px}
 .sw i:first-child{margin-left:0}
 .ev.rv{opacity:0;transform:translateY(22px)}
