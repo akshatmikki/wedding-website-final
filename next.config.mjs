@@ -7,7 +7,9 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST || ".next",
   async headers() {
     return [
-      { source: "/:file(.*\.(?:webp|jpg|png|svg|mp3|mp4))", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/:file(.*\.(?:webp|jpg|jpeg|png|svg|mp3|mp4|woff2))", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // JS hamesha ?v=<build> ke saath mangti hai, har deploy pe naya URL, isliye lamba cache safe hai
+      { source: "/js/:file*.js", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
 };
